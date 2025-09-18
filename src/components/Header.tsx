@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -11,11 +12,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Logo } from "./Logo";
-import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [language, setLanguage] = useState("English");
+  const { currentUser, logout } = useAuth();
 
   const navLinks = [
     { href: "#features", label: "Features" },
@@ -42,31 +43,20 @@ export function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2 ml-auto">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Languages className="h-5 w-5" />
-                  <span className="sr-only">Change language</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => setLanguage("English")}>
-                  English
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setLanguage("हिन्दी")}>
-                  हिन्दी
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setLanguage("ਪੰਜਾਬੀ")}>
-                  ਪੰਜਾਬੀ
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            <div className="hidden md:flex items-center gap-2">
-              <Button variant="ghost">Log In</Button>
-              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                Sign Up
-              </Button>
+             <div className="hidden md:flex items-center gap-2">
+              {currentUser ? (
+                <>
+                   <Button variant="ghost" onClick={logout}>Log Out</Button>
+                   <Button asChild><Link href="/dashboard">Dashboard</Link></Button>
+                </>
+              ) : (
+                <>
+                  <Button asChild variant="ghost"><Link href="/login">Log In</Link></Button>
+                  <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                    <Link href="/login">Sign Up</Link>
+                  </Button>
+                </>
+              )}
             </div>
             <button
               className="md:hidden"
@@ -92,12 +82,18 @@ export function Header() {
               </Link>
             ))}
             <div className="flex items-center gap-2 mt-4">
-              <Button variant="ghost" className="w-full">
-                Log In
-              </Button>
-              <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
-                Sign Up
-              </Button>
+              {currentUser ? (
+                 <Button onClick={logout} className="w-full">Log Out</Button>
+              ) : (
+                <>
+                  <Button asChild variant="ghost" className="w-full">
+                    <Link href="/login">Log In</Link>
+                  </Button>
+                  <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                    <Link href="/login">Sign Up</Link>
+                  </Button>
+                </>
+              )}
             </div>
           </nav>
         </div>
