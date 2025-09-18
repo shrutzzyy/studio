@@ -44,6 +44,19 @@ export function Header() {
           </nav>
           <div className="flex items-center gap-2 ml-auto">
              <div className="hidden md:flex items-center gap-2">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Languages className="h-5 w-5" />
+                    <span className="sr-only">Change language</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem>English</DropdownMenuItem>
+                  <DropdownMenuItem>हिन्दी</DropdownMenuItem>
+                  <DropdownMenuItem>ਪੰਜਾਬੀ</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               {currentUser ? (
                 <>
                    <Button variant="ghost" onClick={logout}>Log Out</Button>
@@ -81,6 +94,19 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
+             <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                   <Button variant="outline" className="flex justify-start gap-2">
+                    <Languages className="h-5 w-5" />
+                    <span>Change language</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                  <DropdownMenuItem>English</DropdownMenuItem>
+                  <DropdownMenuItem>हिन्दी</DropdownMenuItem>
+                  <DropdownMenuItem>ਪੰਜਾਬੀ</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             <div className="flex items-center gap-2 mt-4">
               {currentUser ? (
                  <Button onClick={logout} className="w-full">Log Out</Button>
