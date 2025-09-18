@@ -1,4 +1,5 @@
-import type { Doctor, Appointment, Prescription, Volunteer } from './types';
+
+import type { Doctor, Appointment, Prescription, Volunteer, BloodBank, Pharmacy } from './types';
 
 export const doctors: Doctor[] = [
   { id: '1', name: 'Dr. Anjali Sharma', specialty: 'Cardiologist', location: 'Delhi', availability: ['9:00 AM', '2:00 PM', '4:00 PM'], rating: 4.9, reviews: 124, image: 'doctor-1' },
@@ -44,4 +45,18 @@ export const volunteers: Volunteer[] = [
   { id: 'v2', name: 'Meena Kumari', type: 'Volunteer', location: { lat: 28.62, lng: 77.215 } },
   { id: 'v3', name: 'Sandeep Singh', type: 'Paramedic', location: { lat: 28.60, lng: 77.22 } },
   { id: 'v4', name: 'Pooja Sharma', type: 'Volunteer', location: { lat: 28.63, lng: 77.19 } },
+];
+
+export const bloodBanks: BloodBank[] = [
+    { id: 'bb1', name: 'City Blood Bank', location: 'Delhi', availability: { 'A+': 10, 'B+': 5, 'O-': 2, 'AB+': 3 } },
+    { id: 'bb2', name: 'LifeCare Blood Center', location: 'Mumbai', availability: { 'A+': 15, 'B-': 3, 'O+': 20, 'AB-': 1 } },
+    { id: 'bb3', name: 'Hope Blood Services', location: 'Bengaluru', availability: { 'A-': 4, 'B+': 12, 'O+': 8, 'AB+': 5 } },
+    { id: 'bb4', name: 'Red Drop Bank', location: 'Chennai', availability: { 'B-': 2, 'O-': 5, 'A+': 7, 'B+': 9 } },
+];
+
+export const pharmacies: Pharmacy[] = [
+    { id: 'ph1', name: 'Apollo Pharmacy', location: 'Delhi', isOpen247: true, medicines: ['Paracetamol', 'Ibuprofen', 'Amoxicillin'] },
+    { id: 'ph2', name: 'MedPlus', location: 'Mumbai', isOpen247: false, medicines: ['Cetirizine', 'Paracetamol', 'Aspirin'] },
+    { id: 'ph3', name: 'Wellness Forever', location: 'Bengaluru', isOpen247: true, medicines: ['Ibuprofen', 'Lisinopril'] },
+    { id: 'ph4', name: 'Generic Aadhaar', location: 'Chennai', isOpen247: false, medicines: ['Metformin', 'Paracetamol'] },
 ];

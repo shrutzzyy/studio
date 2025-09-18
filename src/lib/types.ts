@@ -1,3 +1,4 @@
+
 export type Doctor = {
   id: string;
   name: string;
@@ -40,3 +41,18 @@ export type Volunteer = {
     lng: number;
   };
 };
+
+export type BloodBank = {
+  id: string;
+  name: string;
+  location: string;
+  availability: Record<string, number>;
+};
+
+export type Pharmacy = {
+    id: string;
+    name: string;
+    location: string;
+    isOpen247: boolean;
+    medicines: string[];
+}

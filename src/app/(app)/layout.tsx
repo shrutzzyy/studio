@@ -12,6 +12,8 @@ import {
   Menu,
   Stethoscope,
   LogOut,
+  Droplets,
+  Pill,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
@@ -60,6 +62,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { href: "/dashboard", icon: Home, label: "Dashboard" },
     { href: "/doctors", icon: Stethoscope, label: "Find a Doctor" },
     { href: "/prescriptions", icon: FileText, label: "My Prescriptions" },
+    { href: "/blood-availability", icon: Droplets, label: "Blood Availability" },
+    { href: "/pharmacy", icon: Pill, label: "Pharmacy Search" },
     { href: "/volunteer-map", icon: MapPin, label: "Volunteer Map" },
   ];
   

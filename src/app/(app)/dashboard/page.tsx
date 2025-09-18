@@ -13,6 +13,8 @@ import {
   Stethoscope,
   Users,
   Video,
+  Droplets,
+  Pill,
 } from 'lucide-react';
 import { useChatbot } from '@/contexts/ChatbotContext';
 import { useRef } from 'react';
@@ -84,23 +86,6 @@ export default function Dashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              My Prescriptions
-            </CardTitle>
-            <FileText className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">2</div>
-            <p className="text-xs text-muted-foreground">
-              View your digital prescriptions.
-            </p>
-             <Button asChild className="mt-2" size="sm" variant="outline">
-              <Link href="/prescriptions">View All</Link>
-            </Button>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
               Symptom Checker
             </CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
@@ -114,19 +99,31 @@ export default function Dashboard() {
             </Button>
           </CardContent>
         </Card>
-        <Card>
+         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Volunteer Network
-            </CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Blood Availability</CardTitle>
+            <Droplets className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-             <p className="text-xs text-muted-foreground">
-              Find nearby first-aid volunteers.
+            <p className="text-xs text-muted-foreground">
+              Check for blood types in nearby banks.
             </p>
-             <Button asChild className="mt-2" size="sm" variant="outline">
-              <Link href="/volunteer-map">View Map</Link>
+            <Button asChild className="mt-2" size="sm" variant="outline">
+              <Link href="/blood-availability">Check Now</Link>
+            </Button>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Pharmacy Search</CardTitle>
+            <Pill className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-muted-foreground">
+              Find medicines in local pharmacies.
+            </p>
+            <Button asChild className="mt-2" size="sm" variant="outline">
+              <Link href="/pharmacy">Find Medicine</Link>
             </Button>
           </CardContent>
         </Card>
@@ -195,7 +192,7 @@ export default function Dashboard() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Health Records</CardTitle>
+            <CardTitle>Health Records & More</CardTitle>
             <CardDescription>
               Quick access to your reports and records.
             </CardDescription>
@@ -203,7 +200,12 @@ export default function Dashboard() {
           <CardContent className="grid gap-4">
               <input type="file" ref={fileInputRef} className="hidden" />
               <Button onClick={handleUploadClick}>Upload a Report</Button>
-              <Button variant="outline">View All Records</Button>
+               <Button asChild variant="outline">
+                <Link href="/prescriptions">View Prescriptions</Link>
+              </Button>
+               <Button asChild variant="outline">
+                 <Link href="/volunteer-map">View Volunteer Map</Link>
+              </Button>
           </CardContent>
         </Card>
       </div>
