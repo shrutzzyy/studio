@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image-1",
+      "description": "A compassionate doctor consulting with a patient over a video call.",
+      "imageUrl": "https://picsum.photos/seed/hero1/1200/600",
+      "imageHint": "telemedicine doctor"
+    },
+    {
+      "id": "doctor-1",
+      "description": "Portrait of Dr. Anjali Sharma.",
+      "imageUrl": "https://picsum.photos/seed/doc1/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doctor-2",
+      "description": "Portrait of Dr. Vikram Singh.",
+      "imageUrl": "https://picsum.photos/seed/doc2/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doctor-3",
+      "description": "Portrait of Dr. Priya Patel.",
+      "imageUrl": "https://picsum.photos/seed/doc3/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doctor-4",
+      "description": "Portrait of Dr. Rohan Mehta.",
+      "imageUrl": "https://picsum.photos/seed/doc4/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doctor-5",
+      "description": "Portrait of Dr. Aisha Khan.",
+      "imageUrl": "https://picsum.photos/seed/doc5/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doctor-6",
+      "description": "Portrait of Dr. Sameer Verma.",
+      "imageUrl": "https://picsum.photos/seed/doc6/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "map-background",
+      "description": "A stylized map of a city.",
+      "imageUrl": "https://picsum.photos/seed/mapbg/1000/700",
+      "imageHint": "city map"
+    }
+  ]
 }
