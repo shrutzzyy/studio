@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { ChatbotProvider } from "@/contexts/ChatbotContext";
 
 export const metadata: Metadata = {
   title: "LifeBridge",
@@ -35,8 +36,10 @@ export default function RootLayout({
         )}
       >
         <AuthProvider>
-          {children}
-          <Toaster />
+          <ChatbotProvider>
+            {children}
+            <Toaster />
+          </ChatbotProvider>
         </AuthProvider>
       </body>
     </html>

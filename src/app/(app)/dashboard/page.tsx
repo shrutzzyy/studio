@@ -1,8 +1,9 @@
-import Link from "next/link";
+
+'use client';
+import Link from 'next/link';
 import {
   Activity,
   ArrowUpRight,
-  CircleUser,
   CreditCard,
   DollarSign,
   FileText,
@@ -12,18 +13,20 @@ import {
   Stethoscope,
   Users,
   Video,
-} from "lucide-react";
+} from 'lucide-react';
+import { useChatbot } from '@/contexts/ChatbotContext';
+import { useRef } from 'react';
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -31,16 +34,30 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { appointments } from "@/lib/data";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+} from '@/components/ui/table';
+import { appointments } from '@/lib/data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Dashboard() {
+  const { setIsOpen } = useChatbot();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  
   const upcomingAppointment = appointments.find(
-    (a) => a.status === "Upcoming"
+    (a) => a.status === 'Upcoming'
   );
   
   const getDoctorImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || '';
+
+  const handleUploadClick = () => {
+    fileInputRef.current?.click();
+  }
+
+  const handleJoinCall = () => {
+    // In a real app, this would open a video call client.
+    // For now, it will just log to the console.
+    console.log("Joining call...");
+    alert("Joining video call...");
+  }
 
   return (
     <>
@@ -92,7 +109,7 @@ export default function Dashboard() {
              <p className="text-xs text-muted-foreground">
               Use our AI chatbot for initial guidance.
             </p>
-             <Button className="mt-2" size="sm">
+             <Button className="mt-2" size="sm" onClick={() => setIsOpen(true)}>
               Start Check
             </Button>
           </CardContent>
@@ -168,7 +185,7 @@ export default function Dashboard() {
                     {appointment.date} at {appointment.time}
                   </TableCell>
                   <TableCell className="text-right">
-                     <Button size="sm" variant="outline"><Video className="mr-2 h-4 w-4"/>Join Call</Button>
+                     <Button size="sm" variant="outline" onClick={handleJoinCall}><Video className="mr-2 h-4 w-4"/>Join Call</Button>
                   </TableCell>
                 </TableRow>
                 ))}
@@ -184,7 +201,8 @@ export default function Dashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4">
-              <Button>Upload a Report</Button>
+              <input type="file" ref={fileInputRef} className="hidden" />
+              <Button onClick={handleUploadClick}>Upload a Report</Button>
               <Button variant="outline">View All Records</Button>
           </CardContent>
         </Card>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -9,6 +10,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { getAIGuidance } from "@/app/actions";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "./ui/avatar";
+import { useChatbot } from "@/contexts/ChatbotContext";
 
 type Message = {
   role: "user" | "bot";
@@ -16,17 +18,17 @@ type Message = {
 };
 
 export function Chatbot() {
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, setIsOpen } = useChatbot();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && messages.length === 0) {
         setMessages([{ role: "bot", text: "Hello! Please describe your symptoms. I can provide some initial guidance. Please note, this is not a substitute for professional medical advice." }]);
     }
-  }, [isOpen]);
+  }, [isOpen, messages]);
 
   useEffect(() => {
     // Auto-scroll to bottom
